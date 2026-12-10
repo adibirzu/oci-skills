@@ -270,6 +270,10 @@ gotchas: identifier length limits, `VARCHAR2` vs `CLOB` for large text, and
 sequence/identity column differences vs SQLite — test migrations against a real
 ADB, not only SQLite, before release.
 
+For `ORA-00942` on `SYS.V_$TRANSACTION` during an Alembic autocommit block,
+see [KB-195](KB.md#kb-195--adb-alembic-autocommit_block-fails-with-ora-00942-on-sysv_transaction-observability-db)
+for the Oracle batch commit path and pre-rollout migration Job.
+
 ### Dual-backend resilience pattern (optional)
 Apps that keep a local SQLite cache *and* an ADB system-of-record can route writes
 through a small repository seam with three modes — `sqlite` (local/dev),
