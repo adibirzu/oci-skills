@@ -107,8 +107,8 @@
     {
       "category": "skill-pack",
       "path": "references/KB.md",
-      "sha256": "d9a824d49a379b68be5a370006ff4fef43af2f245e9d5b58d17ba1ef6e7b456e",
-      "size_bytes": 153370
+      "sha256": "999cdd9eacc5b8885fcbb66e8a3abad06c23509f0743cb65530a20d4d919954d",
+      "size_bytes": 158594
     },
     {
       "category": "skill-pack",
@@ -131,8 +131,8 @@
     {
       "category": "skill-pack",
       "path": "references/autonomous-db.md",
-      "sha256": "e54ad177a436844def55c6e97d413893645c313e0439364cf22822bd8c55ba50",
-      "size_bytes": 20220
+      "sha256": "a13aea91c887205a072453b5a9f36c45a91057e5d5e652c17a1c7c5c35fda589",
+      "size_bytes": 20429
     },
     {
       "category": "skill-pack",
@@ -215,8 +215,8 @@
     {
       "category": "skill-pack",
       "path": "references/iam-tenancy.md",
-      "sha256": "b3b5663f0495e8d1013d22c38b909d0bf9afd22712641b73a215d2899762f46f",
-      "size_bytes": 13323
+      "sha256": "9604d46cd605e9bfa95088c12334fd10f7195b3e96ab478597955a702d98fe58",
+      "size_bytes": 13525
     },
     {
       "category": "skill-pack",
@@ -281,8 +281,8 @@
     {
       "category": "skill-pack",
       "path": "references/oke-operations.md",
-      "sha256": "188a10bc3573ebbc42f816b67216c7bb5b23dfcfa956ca33e3b70c9cfb625415",
-      "size_bytes": 41174
+      "sha256": "ba159d2a5a5b2f4418bd339f6b70fa7ba033b0705ed66476d7d9dc711281e930",
+      "size_bytes": 41355
     },
     {
       "category": "skill-pack",
@@ -293,8 +293,8 @@
     {
       "category": "skill-pack",
       "path": "references/oracle-docs.md",
-      "sha256": "a084457051c6660675c9792d7a58cbac8374d0b9e81c8d4d9151bc586cfc32a1",
-      "size_bytes": 29050
+      "sha256": "8e775800d2f0bc54a07a3bef90e7965f67ce8f4af105d52817152abbb3bc5144",
+      "size_bytes": 29597
     },
     {
       "category": "skill-pack",
@@ -1155,7 +1155,7 @@
       "size_bytes": 216
     }
   ],
-  "manifest_sha256": "5f0ab7661c7e93c68c5cd397f4f487d2e1dcdd4e80a685dc7a0b0470fb7408d8",
+  "manifest_sha256": "e1dd2402cc85c4bb018cf09c3ec3b879589a04e0f8c9f94db7383afadccc9295",
   "ordering": "bytewise-path",
   "package": {
     "name": "oci-skills",

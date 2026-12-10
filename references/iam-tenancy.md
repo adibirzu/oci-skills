@@ -160,6 +160,9 @@ For conditional SCIM `redirectUris` updates, see
 [KB-193](KB.md#kb-193--identity-domains-scim-patch_app-needs-an-etag-fallback-for-redirecturis-iam)
 when `get_app()` omits the HTTP `ETag`.
 
+For anonymous JWKS requests returning `401` or OIDC discovery and claim issues,
+see [KB-196](KB.md#kb-196--idcs-jwks-public-access-oci-cache-redis-tls-asyncpg-boolean-binds-and-adb-keys-and-pkce-iam).
+
 ## Regions & region subscription
 
 ```bash

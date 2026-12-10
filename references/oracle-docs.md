@@ -56,6 +56,8 @@ Safe), the upstream `db/` domain of
 | Identity Domains applications, SSO, and provisioning | <https://docs.oracle.com/en-us/iaas/Content/identity-domains/identity-domains.htm> |
 | Identity Domains REST API and SCIM 2.0 | <https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/api-get-started.htm> |
 | Conditional Identity Domains app patch | <https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/identity-domains/app/patch.html> |
+| Identity Domains Settings SCIM patch | <https://docs.oracle.com/en/cloud/paas/iam-domains-rest-api/op-admin-v1-settings-id-patch.html> |
+| Identity Domains public signing-certificate access | <https://docs.oracle.com/en-us/iaas/Content/Identity/defaultsettings/obtain-root-ca-certificate.htm> |
 | Identity Domains OAuth scopes | <https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/Scopes.htm> |
 | Compartment Quotas | <https://docs.oracle.com/en-us/iaas/Content/Quotas/Concepts/resourcequotas.htm> |
 | Service Limits | <https://docs.oracle.com/en-us/iaas/Content/General/service-limits/overview.htm> |
@@ -130,6 +132,8 @@ Safe), the upstream `db/` domain of
 |---|---|
 | Autonomous Database (landing) | <https://docs.oracle.com/en-us/iaas/autonomous-database/index.html> |
 | ORA-00942 table or view access | <https://docs.oracle.com/en/error-help/db/ora-00942/> |
+| Oracle sequence-backed column defaults | <https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/ALTER-TABLE.html> |
+| Oracle empty strings and nulls | <https://docs.oracle.com/en/database/oracle/oracle-database/19/sqlrf/Nulls.html> |
 | Download connection info / wallet (mTLS & TLS) | <https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-download-wallet.html> |
 | Network access: ACLs & private endpoints | <https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-network-access.html> |
 | `oci db autonomous-database` CLI reference | <https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/db/autonomous-database.html> |
