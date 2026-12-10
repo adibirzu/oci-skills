@@ -138,6 +138,24 @@ def test_operational_symptoms_retrieve_the_relevant_fix(query, expected, capsys)
         "SYS.V_$TRANSACTION", 'dialect.name == "oracle"', "Session", "commit=True",
         "PYTHONPATH=/python:/function python3 -m alembic upgrade head",
     )),
+    ("IDCS SigningCert JWKS public access 401", "KB-196", (
+        "/admin/v1/SigningCert/jwk", "signingCertPublicAccess", "If-Match", "meta.version",
+    )),
+    ("IDCS OIDC discovery :443 missing email userinfo", "KB-196", (
+        "preferred_username", "/oauth2/v1/userinfo", "verified ID token",
+        "authorization_endpoint", "token_endpoint", "jwks_uri",
+    )),
+    ("OCI Cache Redis TLS IP address mismatch rediss", "KB-196", (
+        "primary-fqdn", "REDIS_URL", "OBSERVEAI_REDIS_URL",
+        "rediss://", "Connection reset by peer",
+    )),
+    ("asyncpg DatatypeMismatchError is_active boolean integer", "KB-196", (
+        "ActiveFlag", "VALUES (..., 1)",
+    )),
+    ("ADB ORA-01400 ORA-01407 PKCE code_verifier", "KB-196", (
+        "CREATE SEQUENCE", "DEFAULT ON NULL", "data_type = 'NUMBER'",
+        "code_verifier", "non-empty consumed sentinel",
+    )),
 ])
 def test_e2e_symptoms_retrieve_actionable_fixes(query, expected, details, capsys) -> None:
     assert kb_lookup.main([query, "--top", "1", "--json", "--show"]) == 0

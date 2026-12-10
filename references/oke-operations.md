@@ -594,6 +594,9 @@ For VCN-native pods timing out on OCI Cache, see
 [KB-194](KB.md#kb-194--vcn-native-oke-pods-time-out-connecting-to-oci-cache-redis-on-tcp6379-networking-compute)
 for the pod egress and cache ingress rules.
 
+For OCI Cache TLS hostname or plaintext connection errors, see
+[KB-196](KB.md#kb-196--idcs-jwks-public-access-oci-cache-redis-tls-asyncpg-boolean-binds-and-adb-keys-and-pkce-iam).
+
 If a managed node is not `Ready`, use the Worker Node Troubleshooting Guide or
 OCI Run Command to invoke the pre-installed Node Doctor. Update it before use:
 
