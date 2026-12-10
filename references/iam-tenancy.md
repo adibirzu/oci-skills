@@ -156,6 +156,10 @@ run_action --risk credential --compartment <COMPARTMENT_OCID> --description "cre
 **Why:** the most common IAM failure is a SCIM filter using kebab-case
 (`user-name eq`) returning empty (KB-002). Filter camelCase, read kebab-case.
 
+For conditional SCIM `redirectUris` updates, see
+[KB-193](KB.md#kb-193--identity-domains-scim-patch_app-needs-an-etag-fallback-for-redirecturis-iam)
+when `get_app()` omits the HTTP `ETag`.
+
 ## Regions & region subscription
 
 ```bash

@@ -122,6 +122,33 @@ def test_operational_symptoms_retrieve_the_relevant_fix(query, expected, capsys)
     assert "docs.oracle.com" in match["body"]
 
 
+@pytest.mark.parametrize(("query", "expected", "details"), [
+    ("OL10 docker buildx No space left on device os error 28", "KB-192", (
+        "100 GB", "ocivolume-root", "25G → 78G",
+        "test -x /usr/libexec/oci-growfs && /usr/libexec/oci-growfs -y",
+    )),
+    ("SCIM patch_app missing ETag redirectUris", "KB-193", (
+        "if_match = header_etag or app.meta.version", "redirectUris", "412",
+    )),
+    ("VCN-native pods OCI Cache Redis 6379 timeout", "KB-194", (
+        "<POD_CIDR>", "<WORKER_CIDR>", "nsg_ids=None",
+        "TCP/6379 ingress", "TCP/6379 egress", "<REDIS_ENDPOINT_IP>",
+    )),
+    ("ADB Alembic autocommit_block ORA-00942 SYS.V_$TRANSACTION", "KB-195", (
+        "SYS.V_$TRANSACTION", 'dialect.name == "oracle"', "Session", "commit=True",
+        "PYTHONPATH=/python:/function python3 -m alembic upgrade head",
+    )),
+])
+def test_e2e_symptoms_retrieve_actionable_fixes(query, expected, details, capsys) -> None:
+    assert kb_lookup.main([query, "--top", "1", "--json", "--show"]) == 0
+    matches = json.loads(capsys.readouterr().out)["matches"]
+    assert [match["id"] for match in matches] == [expected]
+    body = matches[0]["body"]
+    assert "**Fix:**" in body
+    for detail in details:
+        assert detail in body
+
+
 def test_human_output_escapes_terminal_controls(tmp_path, capsys) -> None:
     kb = tmp_path / "KB.md"
     kb.write_text("## KB-001 — Broken \x1b[2J title (cli)\n**Fix:** \x1b]52;c;payload\x07\n")

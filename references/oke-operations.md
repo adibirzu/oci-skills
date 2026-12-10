@@ -590,6 +590,10 @@ Choose the smallest relevant category:
 - **Pod:** pod-to-service/OCI paths, including VCN-native networking.
 - **Load Balancer:** bidirectional OCI LB/NLB and backend paths.
 
+For VCN-native pods timing out on OCI Cache, see
+[KB-194](KB.md#kb-194--vcn-native-oke-pods-time-out-connecting-to-oci-cache-redis-on-tcp6379-networking-compute)
+for the pod egress and cache ingress rules.
+
 If a managed node is not `Ready`, use the Worker Node Troubleshooting Guide or
 OCI Run Command to invoke the pre-installed Node Doctor. Update it before use:
 

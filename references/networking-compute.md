@@ -245,6 +245,10 @@ the active working tenancy. Verify the shape and image in the named context
 before use. Confirm `uname -m` reports `x86_64` on the builder and use an
 Ed25519 login key. See [KB-190](KB.md#kb-190--native-oracle-linux-10-builder-and-post-quantum-ssh-kex-networking-compute).
 
+Check root filesystem capacity before handing the builder to Docker. See
+[KB-192](KB.md#kb-192--ol10-builder-runs-out-of-root-space-on-a-100-gb-boot-volume-networking-compute)
+for the cloud-init expansion of a custom boot volume.
+
 ### Serial history and SSH host-key pinning
 
 Retrieve the capture for the intended instance and boot. Request a length

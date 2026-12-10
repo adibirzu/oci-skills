@@ -2037,3 +2037,35 @@ workload.
 **Fix:** Always request `--length 1048576` for this diagnostic. Decode subprocess output with `errors='replace'` after checking the exit status. Write custom readiness markers to both `/dev/ttyS0` and `/dev/console`. Compare the scanned Ed25519 host key's OpenSSH SHA256 fingerprint with the `cloud-init` serial line `256 SHA256:<FINGERPRINT> ... (ED25519)` for the same instance and boot. Pin only an exact match and require strict host-key checking. See [serial history and host-key pinning](networking-compute.md#serial-history-and-ssh-host-key-pinning).
 **See:** [OCI CLI console-history get-content](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/console-history/get-content.html)
 **Status:** resolved.
+
+## KB-192 — OL10 builder runs out of root space on a 100 GB boot volume (networking-compute)
+
+**Symptom:** `docker buildx build` fails with `No space left on device (os error 28)` on a fresh OL10 builder.
+**Root cause:** The VM has a 100 GB boot volume, but `/` on the `ocivolume-root` logical volume starts at `25G` in the observed image layout.
+**Fix:** In root-run cloud-init or builder setup, run `test -x /usr/libexec/oci-growfs && /usr/libexec/oci-growfs -y` before Docker builds. Check the disk with `lsblk` and the mounted filesystem with `df -h /`. The observed root filesystem grew `25G → 78G`. Require enough free root space before starting the build.
+**Evidence:** Historical E2E builder observation.
+**See:** [OCI Utilities reference](https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm#oci-growfs)
+
+## KB-193 — Identity Domains SCIM patch_app needs an ETag fallback for redirectUris (iam)
+
+**Symptom:** SCIM `redirectUris` reconciliation stops because `IdentityDomainsClient.get_app()` returns no HTTP `ETag` header.
+**Root cause:** The observed response carried the conditional resource version in `app.meta.version`.
+**Fix:** Read the same app, compare its `redirectUris` with the desired values, and skip the patch when they match. Set `if_match = header_etag or app.meta.version` and pass it to `patch_app` for the targeted `redirectUris` update. Require a version from one of those sources. On HTTP `412`, re-read the app and recompute the change before any retry. Verify the resulting URIs with a fresh read.
+**Evidence:** Historical E2E Identity Domains observation.
+**See:** [OCI CLI Identity Domains app patch](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/identity-domains/app/patch.html)
+
+## KB-194 — VCN-native OKE pods time out connecting to OCI Cache Redis on TCP/6379 (networking-compute)
+
+**Symptom:** Pods time out reaching the OCI Cache endpoint even though the pods NSG permits traffic to the worker NSG.
+**Root cause:** VCN-native pods originate traffic from the pod subnet (`<POD_CIDR>`). A rule scoped to `<WORKER_CIDR>` misses that source. An OCI Cache `RedisCluster` with `nsg_ids=None` is outside the worker NSG, so pod-to-worker NSG rules do not cover the cache destination.
+**Fix:** Allow both stateful TCP/6379 ingress from `<POD_CIDR>` on the Redis subnet security list (or an NSG attached to the cache) and stateful TCP/6379 egress from the pods NSG to `<REDIS_ENDPOINT_IP>` or `<REDIS_SUBNET_CIDR>`. Verify DNS and TCP from an affected pod, then check the application client connection.
+**Evidence:** Historical E2E OKE-to-cache observation.
+**See:** [Connecting to OCI Cache](https://docs.oracle.com/en-us/iaas/Content/ocicache/connecttocluster.htm) and [VCN-native pod networking](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengpodnetworking_topic-OCI_CNI_plugin.htm)
+
+## KB-195 — ADB Alembic autocommit_block fails with ORA-00942 on SYS.V_$TRANSACTION (observability-db)
+
+**Symptom:** An Alembic migration using `with op.get_context().autocommit_block():` fails with `ORA-00942` for a non-DBA ADB user.
+**Root cause:** The block reads the connection's isolation level. SQLAlchemy's Oracle `get_isolation_level()` queries `SYS.V_$TRANSACTION`, which the migration user cannot read.
+**Fix:** When `dialect.name == "oracle"`, run batch DML with a standard SQLAlchemy `Session` and explicit batch commits (`commit=True` for a helper that supports it). Make committed batches safe to replay. Run migrations as a pre-rollout Kubernetes Job and require it to succeed before rollout. For an image with dependencies in `/python` and app code in `/function`, run `PYTHONPATH=/python:/function python3 -m alembic upgrade head`.
+**Evidence:** Historical E2E ADB migration observation.
+**See:** [Oracle ORA-00942](https://docs.oracle.com/en/error-help/db/ora-00942/) and [SQLAlchemy Oracle isolation levels](https://docs.sqlalchemy.org/en/20/dialects/oracle.html#transaction-isolation-level-autocommit)

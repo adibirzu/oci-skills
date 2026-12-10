@@ -55,6 +55,7 @@ Safe), the upstream `db/` domain of
 | Identity Domains | <https://docs.oracle.com/en-us/iaas/Content/Identity/domains/overview.htm> |
 | Identity Domains applications, SSO, and provisioning | <https://docs.oracle.com/en-us/iaas/Content/identity-domains/identity-domains.htm> |
 | Identity Domains REST API and SCIM 2.0 | <https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/api-get-started.htm> |
+| Conditional Identity Domains app patch | <https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/identity-domains/app/patch.html> |
 | Identity Domains OAuth scopes | <https://docs.oracle.com/en-us/iaas/Content/Identity/api-getstarted/Scopes.htm> |
 | Compartment Quotas | <https://docs.oracle.com/en-us/iaas/Content/Quotas/Concepts/resourcequotas.htm> |
 | Service Limits | <https://docs.oracle.com/en-us/iaas/Content/General/service-limits/overview.htm> |
@@ -128,6 +129,7 @@ Safe), the upstream `db/` domain of
 | Topic | Canonical doc |
 |---|---|
 | Autonomous Database (landing) | <https://docs.oracle.com/en-us/iaas/autonomous-database/index.html> |
+| ORA-00942 table or view access | <https://docs.oracle.com/en/error-help/db/ora-00942/> |
 | Download connection info / wallet (mTLS & TLS) | <https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/connect-download-wallet.html> |
 | Network access: ACLs & private endpoints | <https://docs.oracle.com/en-us/iaas/autonomous-database-serverless/doc/autonomous-network-access.html> |
 | `oci db autonomous-database` CLI reference | <https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/db/autonomous-database.html> |
@@ -162,6 +164,9 @@ Safe), the upstream `db/` domain of
 | Networking (VCN, subnets, NSGs, gateways, LB) | <https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/overview.htm> |
 | Resource Search (structured and free-text inventory) | <https://docs.oracle.com/en-us/iaas/Content/Search/Concepts/queryoverview.htm> |
 | Compute | <https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm> |
+| OCI Utilities root filesystem expansion | <https://docs.oracle.com/en-us/iaas/oracle-linux/oci/oci-utilities-reference.htm#oci-growfs> |
+| OCI Cache connectivity and security rules | <https://docs.oracle.com/en-us/iaas/Content/ocicache/connecttocluster.htm> |
+| OKE VCN-native pod networking | <https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengpodnetworking_topic-OCI_CNI_plugin.htm> |
 | Download serial console history | <https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/console-history/get-content.html> |
 | Run commands on instances | <https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/runningcommands.htm> |
 | Object Storage (buckets) | <https://docs.oracle.com/en-us/iaas/Content/Object/home.htm> |
