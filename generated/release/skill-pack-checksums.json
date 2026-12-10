@@ -107,8 +107,8 @@
     {
       "category": "skill-pack",
       "path": "references/KB.md",
-      "sha256": "999cdd9eacc5b8885fcbb66e8a3abad06c23509f0743cb65530a20d4d919954d",
-      "size_bytes": 158594
+      "sha256": "fe2ddd9aa8fb5f2f2d1311b3587589b73fb2677276fcdfe464dbf564a14fd5da",
+      "size_bytes": 159509
     },
     {
       "category": "skill-pack",
@@ -131,8 +131,8 @@
     {
       "category": "skill-pack",
       "path": "references/autonomous-db.md",
-      "sha256": "a13aea91c887205a072453b5a9f36c45a91057e5d5e652c17a1c7c5c35fda589",
-      "size_bytes": 20429
+      "sha256": "0ff07b9380b172ca14d0e49b8bc59ba5762fea8f3aeec21093688478f065216c",
+      "size_bytes": 20521
     },
     {
       "category": "skill-pack",
@@ -1155,7 +1155,7 @@
       "size_bytes": 216
     }
   ],
-  "manifest_sha256": "e1dd2402cc85c4bb018cf09c3ec3b879589a04e0f8c9f94db7383afadccc9295",
+  "manifest_sha256": "56438770d14165dffb42159f8bf16e16d079e9dbb3aabb93e925213c76d809fc",
   "ordering": "bytewise-path",
   "package": {
     "name": "oci-skills",
