@@ -162,6 +162,7 @@ Safe), the upstream `db/` domain of
 | Networking (VCN, subnets, NSGs, gateways, LB) | <https://docs.oracle.com/en-us/iaas/Content/Network/Concepts/overview.htm> |
 | Resource Search (structured and free-text inventory) | <https://docs.oracle.com/en-us/iaas/Content/Search/Concepts/queryoverview.htm> |
 | Compute | <https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm> |
+| Download serial console history | <https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/console-history/get-content.html> |
 | Run commands on instances | <https://docs.oracle.com/en-us/iaas/Content/Compute/Tasks/runningcommands.htm> |
 | Object Storage (buckets) | <https://docs.oracle.com/en-us/iaas/Content/Object/home.htm> |
 

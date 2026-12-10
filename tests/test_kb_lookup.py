@@ -110,6 +110,9 @@ def test_nonpositive_top_is_rejected(top) -> None:
     ("installed helper missing consuming project", "KB-182"),
     ("low volume Streaming collector queued records", "KB-188"),
     ("explicit profile compartment override stale targets", "KB-189"),
+    ("OL10 builder OpenSSH post-quantum KEX", "KB-190"),
+    ("console-history dracut missing cloud-init Ed25519 fingerprint", "KB-191"),
+    ("Docker 29.x login Unauthorized OCIR /v2/ JSON", "KB-014"),
 ])
 def test_operational_symptoms_retrieve_the_relevant_fix(query, expected, capsys) -> None:
     assert kb_lookup.main([query, "--top", "1", "--json", "--show"]) == 0

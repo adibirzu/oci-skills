@@ -50,6 +50,17 @@ the installed help again before emitting any exact flags or payload fields.
 - Empty session lists are not proof of absence until compartment, region,
   permissions, and lifecycle-state filters are confirmed.
 
+### Post-quantum SSH to a builder
+
+OL10 with OpenSSH 9.9+ supports `mlkem768x25519-sha256,sntrup761x25519-sha512`.
+Ubuntu 24.04 with OpenSSH 9.6p1 uses `sntrup761x25519-sha512` with the `@openssh.com` suffix.
+Check client support with `ssh -Q kex` and effective settings with `ssh -G` on
+the client and `sshd -T` on the server. When connecting from Ubuntu, confirm
+the OL10 server policy also offers the suffixed name before requiring it.
+Verify the negotiated method on the target SSH connection with `ssh -v`.
+Pin the target key before connecting through a port-forwarding session. See
+[serial history and SSH host-key pinning](networking-compute.md#serial-history-and-ssh-host-key-pinning).
+
 ## Official documentation
 
 - [Bastion overview](https://docs.oracle.com/en-us/iaas/Content/Bastion/Concepts/bastionoverview.htm)
