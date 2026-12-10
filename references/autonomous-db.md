@@ -274,8 +274,7 @@ For `ORA-00942` on `SYS.V_$TRANSACTION` during an Alembic autocommit block,
 see [KB-195](KB.md#kb-195--adb-alembic-autocommit_block-fails-with-ora-00942-on-sysv_transaction-observability-db)
 for the Oracle batch commit path and pre-rollout migration Job.
 
-For `ORA-01400` on legacy numeric primary keys or `ORA-01407` on empty-string
-updates, see [KB-196](KB.md#kb-196--idcs-jwks-public-access-oci-cache-redis-tls-asyncpg-boolean-binds-and-adb-keys-and-pkce-iam).
+For `ORA-01400` on legacy numeric primary keys, `ORA-01407` on empty-string updates, `ORA-00908` on SQLAlchemy `.is_(True/False)`, or `ORA-00904` ORM/Alembic schema parity drift, see [KB-196](KB.md#kb-196--idcs-jwks-public-access-oci-cache-redis-tls-asyncpg-boolean-binds-and-adb-keys-and-pkce-iam).
 
 ### Dual-backend resilience pattern (optional)
 Apps that keep a local SQLite cache *and* an ADB system-of-record can route writes

@@ -156,6 +156,12 @@ def test_operational_symptoms_retrieve_the_relevant_fix(query, expected, capsys)
         "CREATE SEQUENCE", "DEFAULT ON NULL", "data_type = 'NUMBER'",
         "code_verifier", "non-empty consumed sentinel",
     )),
+    ("ORA-00908 is_(False) SQLAlchemy boolean true() false()", "KB-196", (
+        "ORA-00908", "sqlalchemy.true()", "sqlalchemy.false()",
+    )),
+    ("ADB ORA-00904 Base.metadata user_tab_columns schema parity", "KB-196", (
+        "ORA-00904", "Base.metadata", "user_tab_columns", "create_constraint=False",
+    )),
 ])
 def test_e2e_symptoms_retrieve_actionable_fixes(query, expected, details, capsys) -> None:
     assert kb_lookup.main([query, "--top", "1", "--json", "--show"]) == 0
