@@ -151,11 +151,11 @@ not replicated into the consuming cluster/namespace.
 **See:** [OCI CLI command reference](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/)
 **Status:** resolved.
 
-## KB-014 — Pushing amd64 images to OCIR from Apple Silicon (cli)
+## KB-014 — Docker 29.x login returns Unauthorized against OCIR `/v2/` (cli)
 
-**Symptom:** Containers `exec format error` / exit immediately on OCI VMs, or `docker push` to `<region>.ocir.io/<namespace>/` 403s on blob HEAD even after a successful `docker login`.
-**Root cause:** Apple Silicon builds default to `linux/arm64` while OCI Compute is `linux/amd64`; and newer Docker clients negotiate OCIR auth/attestation manifests that OCIR's `/v2/` API rejects (login succeeds but pushes 403).
-**Fix:** Build with `docker buildx build --platform linux/amd64`. If `docker login` to OCIR fails, write `~/.docker/config.json` directly with a base64 `<namespace>/<user>:<auth-token>` credential, or build/push from a native amd64 Linux host.
+**Symptom:** Docker 29.x `docker login` returns `Unauthorized` against OCIR even with a valid auth token.
+**Root cause:** Docker 29.x can reject OCIR's nonstandard `/v2/` JSON error body during login. A token issued to a different IAM or IDCS user also fails authentication.
+**Fix:** Match `<username>` to the IAM or IDCS user who owns the token. Include the identity domain in `<username>` when required. For the login compatibility failure, feed the token from the secret source through stdin and write `~/.docker/config.json` with mode `0600` from creation. Preserve unrelated entries, or use an isolated `DOCKER_CONFIG` on a shared builder. Store the base64 encoding of `<namespace>/<username>:<auth-token>` in `{"auths":{"<region-key>.ocir.io":{"auth":"<BASE64_AUTH>"}}}`. Keep the token and its base64 form out of argv and logs. Verify access with the intended repository operation. For amd64 builds, use the native builder in KB-190.
 **See:** [Container Registry](https://docs.oracle.com/en-us/iaas/Content/Registry/home.htm)
 **Status:** resolved.
 
@@ -1252,8 +1252,8 @@ with the private DSN from a host that has a route into the VCN.
 ## KB-131 — Apple-Silicon Docker builds produce arm64 images that fail `exec` on amd64 OCI compute (networking-compute)
 
 **Symptom:** Container exits immediately with `exec format error`; `docker inspect` shows `Architecture: arm64` on an amd64 host.
-**Root cause:** M-series Macs default Docker builds to `linux/arm64`, while OCI Compute shapes run `linux/amd64`.
-**Fix:** Build with explicit platform targeting: `docker buildx build --platform linux/amd64 ...` (or multi-arch); verify with `docker manifest inspect` before deploy.
+**Root cause:** Apple Silicon defaults to `linux/arm64`. The target in this case requires `linux/amd64`.
+**Fix:** Build on a native `x86_64` host as described in KB-190. Verify the pushed image platform before deployment.
 **See:** [Pushing images using the Docker CLI](https://docs.oracle.com/en-us/iaas/Content/Registry/Tasks/registrypushingimagesusingthedockercli.htm)
 **Status:** resolved.
 
@@ -2020,4 +2020,20 @@ missing read policy or service-account binding. Never copy user OCI config,
 kubeconfig, wallets, browser cookies, or temporary admin passwords into the
 workload.
 **See:** [OKE access control](https://docs.oracle.com/en-us/iaas/Content/ContEng/Concepts/contengaboutaccesscontrol.htm)
+**Status:** resolved.
+
+## KB-190 — Native Oracle Linux 10 builder and post-quantum SSH KEX (networking-compute)
+
+**Symptom:** An Apple Silicon build produces the wrong image architecture, SSH fails to negotiate post-quantum key exchange, or `nc` is missing on the builder.
+**Root cause:** Apple Silicon is `arm64`/`aarch64`. OpenSSH versions and OS crypto policies control the KEX names each peer offers. Minimal Oracle Linux 10 (OL10) images can omit `nc` (`nmap-ncat`).
+**Fix:** Refuse local `linux/amd64` Docker builds on Apple Silicon. Use an approved native `x86_64` OL10 `VM.Standard.E5.Flex` builder in the active working tenancy with an Ed25519 login key. OL10 with OpenSSH 9.9+ supports `mlkem768x25519-sha256,sntrup761x25519-sha512`. Ubuntu 24.04 with OpenSSH 9.6p1 uses `sntrup761x25519-sha512` with the `@openssh.com` suffix. Check advertised algorithms and effective policy on both peers, then confirm the negotiated KEX with `ssh -v`. Use a bounded Python socket probe for an approved private endpoint when `nc` is absent. See [builder setup](networking-compute.md#native-oracle-linux-10-builders) and the [OKE API probe](oke-operations.md#oke-control-plane-and-rbac-readiness).
+**See:** [OCI Compute](https://docs.oracle.com/en-us/iaas/Content/Compute/home.htm) and [OpenSSH release notes](https://www.openssh.org/releasenotes.html)
+**Status:** resolved.
+
+## KB-191 — OCI console-history truncation hides the SSH host key fingerprint (networking-compute)
+
+**Symptom:** `compute console-history get-content --file -` ends at early `dracut` output. The `cloud-init` Ed25519 host key fingerprint is missing.
+**Root cause:** Without `--length`, the response can end at about 10 KB. On OL10, the fingerprint appeared around 96 KB. Markers written only to `/dev/console` can miss the serial capture.
+**Fix:** Always request `--length 1048576` for this diagnostic. Decode subprocess output with `errors='replace'` after checking the exit status. Write custom readiness markers to both `/dev/ttyS0` and `/dev/console`. Compare the scanned Ed25519 host key's OpenSSH SHA256 fingerprint with the `cloud-init` serial line `256 SHA256:<FINGERPRINT> ... (ED25519)` for the same instance and boot. Pin only an exact match and require strict host-key checking. See [serial history and host-key pinning](networking-compute.md#serial-history-and-ssh-host-key-pinning).
+**See:** [OCI CLI console-history get-content](https://docs.oracle.com/en-us/iaas/tools/oci-cli/latest/oci_cli_docs/cmdref/compute/console-history/get-content.html)
 **Status:** resolved.

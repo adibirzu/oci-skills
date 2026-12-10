@@ -237,6 +237,34 @@ oci_cli compute image list --compartment-id "$COMPARTMENT_OCID" \
 *Why:* `--user-data-file` carries cloud-init for first-boot config. Terminate
 with `--preserve-boot-volume true` if you intend to relaunch from the same disk.
 
+### Native Oracle Linux 10 builders
+
+Refuse local `linux/amd64` Docker builds on Apple Silicon (`arm64` or
+`aarch64`). Use an approved `VM.Standard.E5.Flex` Oracle Linux 10 builder in
+the active working tenancy. Verify the shape and image in the named context
+before use. Confirm `uname -m` reports `x86_64` on the builder and use an
+Ed25519 login key. See [KB-190](KB.md#kb-190--native-oracle-linux-10-builder-and-post-quantum-ssh-kex-networking-compute).
+
+### Serial history and SSH host-key pinning
+
+Retrieve the capture for the intended instance and boot. Request a length
+explicitly to include `cloud-init` output after early boot.
+
+```bash
+oci_cli compute console-history get-content \
+  --instance-console-history-id "<CONSOLE_HISTORY_OCID>" --file - --length 1048576
+```
+
+Keep raw console output private. When collecting it in Python, check the
+subprocess exit status and decode stdout as UTF-8 with `errors='replace'`.
+Send custom readiness markers to both `/dev/ttyS0` and `/dev/console`.
+
+Scan for the Ed25519 host key with `ssh-keyscan -t ed25519`. Compute its
+fingerprint with `ssh-keygen -l -E sha256 -f <SCANNED_KEY_FILE>` and compare it
+to the `cloud-init` serial line `256 SHA256:<FINGERPRINT> ... (ED25519)`.
+If the fingerprint is absent or differs, stop. On an exact match, pin the
+scanned key for the target in `known_hosts` and use `StrictHostKeyChecking=yes`.
+
 ## OKE and artifact handoffs
 
 OKE cluster and application operations, kubeconfig, Kubernetes ingress/services, OKE load balancers, TLS, and OCIR image-pull troubleshooting belong to `oci-oke-admin`. Container Instances, Artifact Registry, and OCIR delivery workflows belong to `oci-developer-services`. This reference owns only the VCN/NSG/load-balancer/compute primitives those domains consume.

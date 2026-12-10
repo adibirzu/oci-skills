@@ -375,6 +375,12 @@ Checklist for `ImagePullBackOff` / `Unauthorized`:
   tenancy.
 - Cached Docker credentials on a remote builder are not stale.
 
+If Docker 29.x `docker login` returns `Unauthorized` on the OCIR `/v2/`
+response, verify that the IAM or IDCS username matches the auth-token owner.
+Use the stdin-fed, mode `0600` Docker config in
+[KB-014](KB.md#kb-014--docker-29x-login-returns-unauthorized-against-ocir-v2-cli)
+for the login compatibility failure.
+
 For locally built images on VMs, use local-only tags until pushing:
 
 ```bash
@@ -424,6 +430,15 @@ API endpoint mode next: public endpoint, private endpoint from an in-VCN host,
 Cloud Shell, or a bounded Bastion tunnel. If `/readyz` works but `auth can-i`
 fails, this is Kubernetes RBAC, not IAM token minting. Fix only the smallest
 namespace/service-account binding needed for the operation.
+
+From an approved in-VCN builder, a TCP connection to the private API endpoint
+checks reachability. If the minimal OL10 image lacks `nc` (`nmap-ncat`), use
+Python with a timeout. Then check `/readyz` and RBAC separately.
+
+```bash
+python3 -c 'import socket, sys; socket.create_connection((sys.argv[1], 6443), timeout=5).close()' \
+  "<OKE_PRIVATE_ENDPOINT>"
+```
 
 For deployment canaries and evaluator jobs, prefer a non-root service account,
 namespace-scoped RBAC, `activeDeadlineSeconds`, `ttlSecondsAfterFinished`, and a
@@ -664,6 +679,9 @@ actually exposes. Examples:
 Use `127.0.0.1` inside Docker health checks, not `0.0.0.0`.
 
 ## Remote builders and SSH-safe execution
+
+Use a [native OL10 builder](networking-compute.md#native-oracle-linux-10-builders)
+for `linux/amd64` builds initiated from Apple Silicon.
 
 When using a remote build/deploy host, avoid stale global SSH ControlMaster
 sockets. Use invocation-owned sockets in `/tmp`, bounded liveness options, and

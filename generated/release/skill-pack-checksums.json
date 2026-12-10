@@ -107,8 +107,8 @@
     {
       "category": "skill-pack",
       "path": "references/KB.md",
-      "sha256": "02c05d8eae0da65a781cbb579055d399bc271f86e7770a6c8865de63e02b47cd",
-      "size_bytes": 146573
+      "sha256": "4c9f584682de8b99621ff2fcc5d8c8c5fdaafea868bd7db8b39b6999071ec801",
+      "size_bytes": 149343
     },
     {
       "category": "skill-pack",
@@ -137,8 +137,8 @@
     {
       "category": "skill-pack",
       "path": "references/bastion-access.md",
-      "sha256": "b5d296decff04d27c1d7cfad1cefddb35b4a9f6e75da3d255ea77bcb1fa684df",
-      "size_bytes": 3662
+      "sha256": "b18c004b40813e44c3e7bcac07450b35ff761e74d86d467d35e59d20859e8e7a",
+      "size_bytes": 4357
     },
     {
       "category": "skill-pack",
@@ -257,8 +257,8 @@
     {
       "category": "skill-pack",
       "path": "references/networking-compute.md",
-      "sha256": "9fb0fdb7892cac035b7bbf261f2642bf5708cfbd5bef98759d4906030787fe53",
-      "size_bytes": 12415
+      "sha256": "da5fe34aba6f065ac5bf7bc601a79e53076941e33b285225ac9c9ee345893390",
+      "size_bytes": 13798
     },
     {
       "category": "skill-pack",
@@ -281,8 +281,8 @@
     {
       "category": "skill-pack",
       "path": "references/oke-operations.md",
-      "sha256": "f10d6775f4d6a330a4b5e15382d5fc3e46f86748d864eea390f647576906758a",
-      "size_bytes": 40150
+      "sha256": "8529f5a96697e04f074d7965866b95f37a7ef746e1f0b4c9277a2d913caafe22",
+      "size_bytes": 40967
     },
     {
       "category": "skill-pack",
@@ -293,8 +293,8 @@
     {
       "category": "skill-pack",
       "path": "references/oracle-docs.md",
-      "sha256": "5a78314735fa196f07bfe707d9d198384570cf486039934ba955de4228ddd5d8",
-      "size_bytes": 28241
+      "sha256": "ae88e764886b7878e662eda7c13cfd2e39760c088451ce1e6622598fb438b5ae",
+      "size_bytes": 28398
     },
     {
       "category": "skill-pack",
@@ -1155,7 +1155,7 @@
       "size_bytes": 216
     }
   ],
-  "manifest_sha256": "3bfc90bb32c879a7dc59d8d3cbcca726d3bbd3035779c8710f8e969dbe945199",
+  "manifest_sha256": "cc04b1d589df9b1f587b9dd7460669ffc44617732c52c3636d1b2fa1f58679f8",
   "ordering": "bytewise-path",
   "package": {
     "name": "oci-skills",
